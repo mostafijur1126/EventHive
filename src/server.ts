@@ -1,8 +1,15 @@
 import app from "./app.js";
+import { pool } from "./config/db.js";
 import config from "./config/env.js";
+import { initDatabase } from "./config/initDb.js";
 
-const startServer = () => {
+const startServer = async () => {
   try {
+    const time = await pool.query("SELECT NOW()");
+    console.log("Database connectd successfully!", time.rows[0].now);
+
+    initDatabase();
+
     app.listen(config.port, () => {
       console.log(`Example app listening on port ${config.port}`);
     });
