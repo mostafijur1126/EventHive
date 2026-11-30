@@ -1,4 +1,5 @@
 import { pool } from "../../config/db.js";
+import { jwtHelpers } from "../../utils/jwtHelpers.js";
 import { passwordHelpers } from "../../utils/passwordHelpers.js";
 import { IUser } from "./auth.interface.js";
 
@@ -26,8 +27,17 @@ const logInUserFromDB = async (email: string, password: string) => {
     const error = new Error("Invalid Email or Password");
     throw error;
   }
+
+  const token = jwtHelpers.generateToken({
+    id: user.id,
+    email: user.email,
+    role: user.role,
+  });
+
+  return { user, token };
 };
 
 export const authService = {
   signUpUserIntoDB,
+  logInUserFromDB,
 };
